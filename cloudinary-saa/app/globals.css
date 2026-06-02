@@ -1,29 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
 @import "tailwindcss";
+
 @plugin "daisyui" {
-   themes:dark ;
- }
+  themes: dark;
+}
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --background: #050505;
+  --foreground: #f3f4f6;
+  --stranger-red: #e50914;
+  --stranger-glow: #ff1e27;
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Stranger Things Typography & Neon Glow Effects */
+.font-stranger {
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.1em;
+}
+
+.text-glow-red {
+  color: #ff2a35;
+  text-shadow: 
+    0 0 6px rgba(229, 9, 20, 0.9), 
+    0 0 15px rgba(229, 9, 20, 0.6), 
+    0 0 30px rgba(229, 9, 20, 0.3);
+}
+
+.text-glow-subtle {
+  color: #ff3e47;
+  text-shadow: 0 0 4px rgba(229, 9, 20, 0.7);
+}
+
+.border-glow-red {
+  border: 1px solid rgba(229, 9, 20, 0.5);
+  box-shadow: 
+    0 0 8px rgba(229, 9, 20, 0.25), 
+    inset 0 0 8px rgba(229, 9, 20, 0.15);
+}
+
+.border-glow-red-hover:hover {
+  border-color: rgba(255, 30, 39, 0.85);
+  box-shadow: 
+    0 0 15px rgba(255, 30, 39, 0.45), 
+    inset 0 0 12px rgba(255, 30, 39, 0.25);
+  transform: translateY(-4px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: rgba(18, 5, 6, 0.85);
+}
+
+/* Retro Vignette Background */
+.stranger-bg-gradient {
+  background: 
+    radial-gradient(circle at 50% 30%, rgba(229, 9, 20, 0.08) 0%, transparent 60%),
+    radial-gradient(circle at 10% 10%, rgba(13, 13, 13, 1) 0%, #030303 100%);
+}
+
+/* CRT Scanlines Overlay */
+.scanlines {
+  position: relative;
+}
+
+.scanlines::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+  z-index: 10;
+  background-size: 100% 4px, 6px 100%;
+  pointer-events: none;
+  opacity: 0.15;
+}
+
+/* Glow Grid */
+.stranger-grid-bg {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(229, 9, 20, 0.02) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(229, 9, 20, 0.02) 1px, transparent 1px);
+}
+
+/* Glassmorphism Panels */
+.glass-panel {
+  background: rgba(8, 8, 8, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.04);
 }
